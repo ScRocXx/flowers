@@ -1,0 +1,76 @@
+:root {
+  --ink: rgba(244, 240, 236, 0.92);
+  --dim: rgba(244, 240, 236, 0.42);
+  --faint: rgba(244, 240, 236, 0.16);
+  --accent: #ff8fb8;
+  --mono: ui-monospace, 'JetBrains Mono', 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --sans: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif;
+  --pad: clamp(18px, 3.2vw, 44px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #000; overflow: hidden; }
+body { color: var(--ink); font-family: var(--mono); -webkit-font-smoothing: antialiased; user-select: none; }
+
+#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; outline: none; cursor: grab; touch-action: none; }
+#gl:active { cursor: grabbing; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#hud > * { position: absolute; }
+
+/* top-left: specimen name */
+.tl { top: var(--pad); left: var(--pad); }
+.title {
+  font-family: var(--sans); font-weight: 650; font-size: 12px; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--ink); white-space: nowrap;
+}
+.sub { margin-top: 7px; font-size: 10.5px; letter-spacing: 0.08em; color: var(--dim); white-space: nowrap; }
+.sub b { color: var(--accent); font-weight: 500; }
+
+/* top-right: controls hint, fades away */
+.tr {
+  top: var(--pad); right: var(--pad); display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  font-size: 10px; letter-spacing: 0.06em; color: var(--dim); transition: opacity 1.6s ease;
+}
+.tr b { color: var(--ink); font-weight: 500; margin-right: 6px; }
+.tr.gone { opacity: 0; }
+
+/* bottom-left: stage + progress */
+.bl { left: var(--pad); bottom: var(--pad); width: min(440px, 52vw); }
+.stage { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); white-space: nowrap; height: 14px; }
+.stage .sep { color: var(--dim); margin: 0 0.7em; }
+.stage #h-stage-num { color: var(--accent); }
+.caret { display: inline-block; width: 6px; height: 10px; margin-left: 5px; background: var(--accent); vertical-align: -1px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.bar { position: relative; height: 22px; margin-top: 6px; pointer-events: auto; cursor: ew-resize; }
+.bar .track { position: absolute; left: 0; right: 0; top: 10px; height: 1px; background: var(--faint); }
+.bar .fill { position: absolute; left: 0; top: 10px; height: 1px; width: 0; background: linear-gradient(90deg, rgba(255,255,255,0.15), var(--ink)); }
+.bar .head { position: absolute; top: 7px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 2px var(--accent), 0 0 3px #fff; }
+.bar .ticks i { position: absolute; top: 7px; width: 1px; height: 7px; background: var(--dim); }
+.bar:hover .track { background: rgba(244,240,236,0.3); }
+
+.meta { margin-top: 2px; font-size: 9.5px; letter-spacing: 0.08em; color: var(--dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* bottom-right: specimen index */
+.br { right: var(--pad); bottom: var(--pad); display: flex; flex-direction: column; align-items: flex-end; gap: 2px; pointer-events: auto; }
+.br button {
+  all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 4px 0;
+  font-size: 10.5px; letter-spacing: 0.1em; color: var(--dim); text-transform: lowercase; transition: color .25s;
+}
+.br button .n { font-variant-numeric: tabular-nums; opacity: 0.7; }
+.br button .dot { width: 5px; height: 5px; border-radius: 50%; background: transparent; border: 1px solid var(--faint); transition: all .3s; }
+.br button:hover { color: var(--ink); }
+.br button.on { color: var(--ink); }
+.br button.on .dot { background: var(--c, var(--accent)); border-color: transparent; box-shadow: 0 0 8px var(--c, var(--accent)); }
+.br button:focus-visible { outline: 1px solid var(--dim); outline-offset: 3px; }
+
+#fail[hidden] { display: none; }
+#fail { position: fixed; inset: 0; display: grid; place-items: center; font-size: 12px; color: var(--dim); }
+
+@media (max-width: 720px) {
+  .tr { display: none; }
+  .bl { width: calc(100vw - var(--pad) * 2); bottom: calc(var(--pad) + 4px); }
+  .br { bottom: auto; top: var(--pad); }
+  .br button .name { display: none; }
+}
