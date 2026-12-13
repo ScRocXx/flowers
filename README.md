@@ -1,6 +1,6 @@
-# Flora, Compiled 🌸
+# Flowers 🌸
 
-Built by [Sawant](https://github.com/ScRocXx) · [Portfolio](YOUR_PORTFOLIO_URL) · [Live Demo](https://scrocxx.github.io/flowers/)
+Built by [Sawant](https://github.com/ScRocXx)
 
 ---
 
@@ -8,7 +8,7 @@ Built by [Sawant](https://github.com/ScRocXx) · [Portfolio](YOUR_PORTFOLIO_URL)
 
 One day I just felt like watching flowers bloom—and got a random idea: *instead of looking at pictures or importing ready-made 3D models, why not grow them out of pure code?*
 
-At first I thought about trying it with Python, then realized putting it straight in the browser meant anyone could open a link, drag around the 3D scene, and watch the whole thing build itself live. So I picked **5 of my favorite flowers**—Stargazer Lily, Sacred Lotus, Garden Rose, Sunflower, and Cherry Blossom (Sakura)—and turned each one into a mini light-to-life ritual: particles fly in to sketch the stems, a glowing wireframe blueprint maps out the shape, shaders paint the petals in behind it, and then the flower comes alive and sways.
+At first I thought about trying it with Python, So I picked **my favorite flower**—Lily and it turned out great but then I realized that I can't put this marvelous thing on the browser for others to witness it. Since putting it straight in the browser meant anyone could open a link, drag around the 3D scene, and watch the whole thing build itself live so I just couldn't agree more with the idea of using vanilla JS for it and build it again and the hell it turned out even better than previous. So this time, I picked **5 of my favorite flowers**—Stargazer Lily, Sacred Lotus, Garden Rose, Sunflower, and Cherry Blossom (Sakura)—and turned each one into a mini light-to-life ritual: particles fly in to sketch the stems, a glowing wireframe blueprint maps out the shape, shaders paint the petals in behind it, and then the flower comes alive and sways.
 
 Out of all five, **Sacred Lotus** and **Sakura** turned out to be my favorites by far—the lotus rising out of dark reflective water and the sakura branch growing until petals drift down forever still feel surreal to watch.
 
