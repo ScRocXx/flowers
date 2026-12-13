@@ -1,60 +1,85 @@
-# flowers-v2 · compiled 🌸
+# Flora, Compiled 🌸
 
-Five botanical specimens that build themselves out of light, in real time, in the browser.
-Each one runs the same ritual as the reel that inspired it: particles assemble into stems,
-a glowing wireframe blueprint draws the flower, then the painted surface prints in behind it,
-and finally the specimen comes alive and sways.
+Built by [Sawant](https://github.com/ScRocXx) · [Portfolio](YOUR_PORTFOLIO_URL) · [Live Demo](https://scrocxx.github.io/flowers/)
 
-| # | specimen | the moment to watch |
-|---|----------|---------------------|
-| 01 | *Lilium orientalis* — stargazer lily | the homage: spotted tepals, rust anthers |
-| 02 | *Nelumbo nucifera* — sacred lotus | rising out of reflective black water |
-| 03 | *Rosa × hybrida* — garden rose | 26 velvet petals on a 137.5° spiral, unfurling outside-in |
-| 04 | *Helianthus annuus* — sunflower | 700 florets placed one by one at the golden angle |
-| 05 | *Prunus serrulata* — cherry blossom | a branch grows recursively, then hanami: petals fall forever |
+---
 
-No build step, no install. Everything (including three.js) is in this folder.
+## The Story
 
-## Run it
+One day I just felt like watching flowers bloom—and got a random idea: *instead of looking at pictures or importing ready-made 3D models, why not grow them out of pure code?*
 
-It uses ES modules, so it needs a local server (double-clicking `index.html` won't work):
+At first I thought about trying it with Python, then realized putting it straight in the browser meant anyone could open a link, drag around the 3D scene, and watch the whole thing build itself live. So I picked **5 of my favorite flowers**—Stargazer Lily, Sacred Lotus, Garden Rose, Sunflower, and Cherry Blossom (Sakura)—and turned each one into a mini light-to-life ritual: particles fly in to sketch the stems, a glowing wireframe blueprint maps out the shape, shaders paint the petals in behind it, and then the flower comes alive and sways.
+
+Out of all five, **Sacred Lotus** and **Sakura** turned out to be my favorites by far—the lotus rising out of dark reflective water and the sakura branch growing until petals drift down forever still feel surreal to watch.
+
+---
+
+## What It Took to Build
+
+Zero Blender files, zero `.glb` meshes, and zero texture images—everything you see is math and code:
+
+- **Growing shapes from math:** Every petal, leaf, stem, and water pad is built procedurally using parametric curves—bending petal widths, curls, cups, twists, and 3D stem tubes from scratch.
+- **Painting with shaders instead of images:** Rather than slapping PNGs onto petals, custom GPU shaders draw the lily spots, leaf veins, lotus seed-pod pits, sakura bark dashes, rose velvet sheen, and soft light glowing through thin petals.
+- **Making the whole build scrubbable:** Every spark, particle seeker, wireframe sweep, and bloom transition runs off one single clock `t`. That’s why you can pause mid-bloom, drag the timeline bar backward/forward, or double-click to rewind and regrow.
+- **Dialing in the botanical feel:** Tweaking golden-angle spirals (`137.5°`) on the rose petals and sunflower's 700 florets, tuning bloom glow, framing camera angles, and adding real-time water reflections for the lotus—all without a bundler or install step.
+
+---
+
+## Tech Stack
+
+- **JavaScript (ES Modules)** — zero build step, zero `npm install`
+- **Three.js** (vendored locally in `vendor/`) — WebGL rendering, `OrbitControls`, `EffectComposer`, `UnrealBloomPass`, and `Reflector`
+- **Custom GLSL Shaders** — two-pass wireframe + surface shading, procedural noise/veins/spots, subsurface glow, vignette, and subtle film grain
+- **HTML & CSS** — minimal floating HUD with timeline scrubber and keyboard shortcuts
+
+---
+
+## How It Works
+
+1. **Two passes per part (`src/engine/element.js`):** Every stem, leaf, and petal is rendered twice over the exact same geometry—once as an additive glowing wireframe grid and once as a lit organic surface.
+2. **Everything follows `aGrow` (`0 → 1`):** Vertices store their progress from root to tip (`src/engine/geometry.js`). As clock `t` moves forward, seeker particles (`src/engine/particles.js`) fly in and land on the leading edge while the wireframe sweeps ahead.
+3. **Painted behind the wire:** A moment behind the wireframe front, the surface shader (`src/engine/materials.js`) reveals the colored, shaded petal so it looks like it’s printing into existence.
+4. **Pure function of `t` (`src/main.js`):** Because the entire scene is driven by `t`, scrubbing, pausing, blueprint mode (`B`), and rewinding (`R` / double-click) are instant and deterministic.
+
+---
+
+## The 5 Specimens
+
+| # | Specimen | Highlight |
+|---|----------|-----------|
+| 01 | *Lilium orientalis* — Stargazer Lily | Spotted tepals, rust anthers, and wet trilobed stigma |
+| 02 | *Nelumbo nucifera* — Sacred Lotus | Rising out of dark reflective water with a polar grid reveal |
+| 03 | *Rosa × hybrida* — Garden Rose | 26 velvet petals unfurling outside-in on a 137.5° spiral |
+| 04 | *Helianthus annuus* — Sunflower | 700 disc florets placed one-by-one at the golden angle |
+| 05 | *Prunus serrulata* — Cherry Blossom | Recursive branch with lenticel bark and endless *hanami* petal fall |
+
+---
+
+## Controls & Run Locally
+
+| Control | Action |
+|---|---|
+| Drag / Scroll | Orbit / zoom (auto-rotates again after sitting idle) |
+| Double-click / `R` | Rewind and regrow the current specimen |
+| `←` `→` or `1`–`5` | Switch specimen |
+| `Space` | Pause / play |
+| `B` | Toggle blueprint wireframe mode |
+| Progress bar | Click or drag to scrub through the build |
+
+URL options: `?s=2` start on Lotus · `?s=5` start on Sakura · `?speed=0.5` slow-mo build · `?pr=1` lower pixel ratio for lighter GPUs.
+
+Since it uses ES modules, serve the folder with any local static server:
 
 ```bash
-# from this folder
 python -m http.server 8080
 # or
 npx serve .
 ```
 
-Then open http://localhost:8080
+Then open `http://localhost:8080`.
 
-## Controls
+---
 
-| | |
-|---|---|
-| drag / scroll | orbit / zoom (it auto-rotates again after a few idle seconds) |
-| double-click | regrow the current specimen (it rewinds, then compiles again) |
-| ← → or 1–5 | switch specimen |
-| space | pause / play |
-| B | blueprint mode: wireframe over everything |
-| progress bar | click or drag to scrub through the build |
+## Which one's your favorite?
 
-URL options: `?s=3` start on a specimen · `?speed=0.5` slow-mo build · `?pr=1` lower resolution on a slow laptop.
-
-## How it's built
-
-```
-src/
-  main.js            renderer, bloom, camera, input, the loop
-  hud.js             name, decoding stage label, scrub bar, specimen index
-  engine/
-    geometry.js      parametric blades (petals/leaves), Bishop-frame tubes, lathes, polar discs
-    materials.js     the two shaders every part uses: glowing wire grid + lit "printed" surface
-    element.js       one botanical part = wire + surface over the same geometry, on a schedule
-    specimen.js      builds a species, runs its clock, spawns seekers + sparks
-    particles.js     ambient motes, seekers (fly in and land as the wire arrives), sparks
-  species/           lily, lotus, rose, sunflower, sakura: one file each
-```
-
-Everything is a pure function of the specimen clock `t`, which is why regrow, pause and scrubbing are all just "set t".
-To add a flower, copy a species file, change the shapes in `build()`, set the `stages` timings, and add it to `SPECIES` in `main.js`.
+Do let me know which specimen you liked most (Team **Lotus** 🌸 or **Sakura** 🌿 or something else!)—feel free to drop a star or open an issue to say hi!
